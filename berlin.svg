@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 174">
+<defs>
+<pattern id="w" width="11" height="13" patternUnits="userSpaceOnUse"><path fill="#346960" d="M3 3h4v7H3z"/></pattern>
+<g id="tree"><ellipse cy="-21" rx="10" ry="20" fill="#36765b"/><path d="M0 0v-28m0 14-5-7m5 3 4-6" stroke="#193f37" fill="none"/></g>
+<g id="house"><path fill="#fdf1cc" d="M0 0h45v56H0z"/><path fill="#b95f42" d="M-2 0h49l-8-14H6z"/><path fill="url(#w)" d="M1 2h43v52H1z"/></g>
+</defs>
+<circle cx="267" cy="62" r="40" fill="#ffc45b"/>
+<path fill="#fffdf2" d="M300 49q3-6 13-6c4-15 23-15 28 0q10 0 13 6z"/>
+<path d="M301 27q5-2 9 3 2-6 8-6m-34 10q5-1 8 3 2-4 6-5" fill="none" stroke="#285650" stroke-width="1.5"/>
+<path fill="#89b9a4" d="M0 108h35V95h32v9h27v-8h23V82h13v12h41V79h11v17h18V85h17v16h30V85h48v19h35V81h30v80H0z"/>
+<path d="M232 131l5-86h3l5 86" fill="#37665c"/><path stroke="#27564c" stroke-width="2" d="M238 10v42"/><path stroke="#dd603c" stroke-width="3" stroke-dasharray="4" d="M238 12v23"/>
+<circle fill="#295e56" cx="238" cy="49" r="10"/><path fill="#f8efda" d="M228 47h20v4h-20z"/>
+<use href="#house" x="1" y="112"/><use href="#house" x="47" y="104"/><use href="#house" x="93" y="116"/><use href="#house" x="254" y="99"/><use href="#house" x="300" y="91"/><use href="#house" x="346" y="103"/>
+<path fill="#518471" d="M146 137V96h9c-1-32 38-32 38 0h9v41z"/><path stroke="#245548" stroke-width="3" d="M174 66v15m-5-10h10"/>
+<path fill="#f8dfb6" d="M147 103h55v36h-55z"/><path fill="url(#w)" d="M150 107h49v32h-49z"/>
+<path fill="#285946" d="M0 144q10-25 42-9t76 0 67 4 66-8 109 4v39H0z"/>
+<use href="#tree" transform="translate(12 158) scale(1.55)"/><use href="#tree" transform="translate(86 154) scale(1.2)"/><use href="#tree" transform="translate(351 162) scale(1.75)"/><use href="#tree" x="321" y="148"/>
+<path stroke="#183f36" d="M0 116Q140 125 360 114M0 159h360M0 164h360M168 137l-12-17 27-1-14 14" fill="none"/>
+<g fill="#183f36"><circle cx="139" cy="154" r="5"/><circle cx="241" cy="154" r="5"/></g>
+<rect x="116" y="127" width="145" height="27" rx="6" fill="#ffb72f"/><path stroke="#24443e" stroke-width="11" stroke-dasharray="11 3" d="M120 137h137"/><path fill="#28483f" d="M148 131h13v23h-13zm69 0h13v23h-13z"/><circle fill="white" cx="257" cy="148" r="2"/>
+</svg>
