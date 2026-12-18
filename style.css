@@ -73,3 +73,19 @@ dialog{color:var(--ink);min-width:280px}dialog::backdrop{background:#0006}
 .post h2{font-size:clamp(23px,7vw,28px)}
 @media(min-width:440px){.post{background-size:100% 178px;padding:20px;height:220px}}
 @media(max-width:360px){.post span{font-size:14px}.post{padding:12px;height:174px;background-size:100% 126px}}
+.letters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.letters button{background:var(--paper);border:1px solid var(--edge);border-radius:12px;flex-direction:column;padding:8px 0;gap:0;font-size:20px}
+.letters small{font-size:12px}
+.ipa{display:inline;font-size:20px;color:var(--green)}
+.word,.reading,.chart,details{padding:13px 16px;margin:10px 0}
+.word .pron{font-size:20px;overflow-wrap:anywhere;text-align:left;color:var(--green)}
+.word .flex:last-child{font-size:15px;color:var(--dim)}
+a{color:var(--green);text-decoration:none;display:inline-flex;min-height:44px;align-items:center;justify-content:center}
+.reading,details,.chart{line-height:1.8;overflow-wrap:anywhere}
+.reading{font-size:17px}
+summary{color:var(--green);font-weight:600;cursor:pointer;min-height:44px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--paper);padding:12px;border:1px solid var(--edge);border-radius:14px;min-height:155px}
+#studio audio{width:100%}
+.chart progress{margin:6px 0 14px;height:12px}
+main .feedback{overflow-wrap:anywhere}
+.letters+ p{font-size:14px}

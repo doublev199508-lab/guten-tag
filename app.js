@@ -15,7 +15,7 @@ const heading=(title,back='home',right='')=>'<header>'+button(back,icon('chevron
 const today=()=>{let d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
 const due=()=>keys(db.wrong).filter(k=>db.wrong[k].day<=today())
 function nav(){
- return '<nav>'+[['home','book-open','今天'],['listen','headphones','听力'],['review','rotate-ccw','复习']].map(([a,i,t])=>button(a,icon(i)+t,page===a?'active':'')).join('')+'</nav>'
+ return '<nav>'+[['home','house','今天'],['route','book-open','课程'],['vocab','languages','单词'],['listen','headphones','听力'],['review','rotate-ccw','复习']].map(([a,i,t])=>button(a,icon(i)+t,page===a?'active':'')).join('')+'</nav>'
 }
 function home(){
  let n=db.lesson,p=db.progress[n]||0,l=lessons[n],count=keys(db.done).length
@@ -38,10 +38,10 @@ function settings(){
  return heading('设置')+'<h3>外观</h3><article>'+['跟随系统','浅色','深色'].map((t,i)=>row('theme:'+i,['monitor','sun','moon'][i],t,'',db.theme===['auto','light','dark'][i]?icon('check'):' ')).join('')+'</article><h3>学习记录</h3><p>仅保存在当前浏览器。清除浏览器数据会丢失进度。录音仅在本页回听，离开训练后清除。</p>'+button('reset','重置学习记录','danger')+'<h3>音频</h3><p>德语合成示范 · Piper / Thorsten（CC0）。建议佩戴耳机练习。</p>'
 }
 function lessonView(){
- return heading('第 '+pad(id+1)+' 课')+'<h1>'+lesson().name+'</h1><p>先听一遍对话，再点句子单独听。</p>'+button('demo',icon('volume-2')+'播放整段','wide')+'<article>'+lesson().de.map((s,i)=>row('clip:'+i,'volume-2',s,lesson().zh[i])).join('')+'</article>'+button('train','用这段做精听','wide')+button('quiz','开始 6 道练习 '+icon('arrow-right'),'primary')
+ return heading('第 '+pad(id+1)+' 课','words')+'<h1>'+lesson().name+'</h1><p>先读对话，再点句子听发音。</p>'+button('demo',icon('volume-2')+'播放整段','wide')+'<article>'+lesson().de.map((s,i)=>row('clip:'+i,'volume-2',s,lesson().zh[i])).join('')+'</article><h3>语法一点通</h3><p>'+grammar[id]+'</p>'+button('train','用这段做精听','wide')+button('quiz','开始 6 道练习 '+icon('arrow-right'),'primary')
 }
 function render(reset=false){
- main.innerHTML=({home,settings,catalog,materials:()=>catalog(true),lesson:lessonView,quiz:quizView,listen:listenView,review:reviewView,summary,queue:queueView}[page])()+(['home','listen','review'].includes(page)?nav():'')
+ main.innerHTML=(learnViews[page]||({home,settings,catalog,materials:()=>catalog(true),lesson:lessonView,quiz:quizView,listen:listenView,review:reviewView,summary,queue:queueView}[page]))()+(['home','listen','review','route','vocab'].includes(page)?nav():'')
  if(reset)window.scrollTo(0,0)
  if(page==='listen')sync()
 }
@@ -230,16 +230,17 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('[data-do]');if(!b)return
  let [a,v]=b.dataset.do.split(':'),n=Number(v)
  if(recording&&!['record','show','translate','mark'].includes(a)){toast('请先停止录音');return}
- if(page==='listen'&&recordUrl&&['home','review','mode','pick','materials','listen','wait'].includes(a)){
+ if(page==='listen'&&recordUrl&&['route','vocab','home','review','mode','pick','materials','listen','wait'].includes(a)){
  if(!confirm('离开训练会清除本次录音，继续吗？'))return
  discard()
  }
  if(checked&&page==='quiz'&&['answer','letter','word','undo','check'].includes(a))return
+ if(handleLearning(a,v,n))return
  switch(a){
  case 'home':case 'settings':case 'review':case 'catalog':case 'queue':case 'materials':go(a);break
  case 'theme':db.theme=['auto','light','dark'][n];theme();render();break
  case 'reset':if(confirm('清除本机全部课程进度、错题和收藏？')){localStorage.removeItem('guten-v1');location.reload()}break
- case 'start':start(n);break
+ case 'start':openWords(n);break
  case 'demo':play(id);break
  case 'clip':play(id+'-'+n);break
  case 'quiz':begin();break
@@ -251,7 +252,7 @@ document.addEventListener('click',e=>{
  case 'next':
  if(review){go('review');break}
  db.progress[id]=(q+1)%6
- if(q===5){db.done[id]=true;db.lesson=(id+1)%24;save();go('summary')}
+ if(q===5){db.done[id]=true;L.index=id+1;L.stage=id===23?2:1;db.lesson=(id+1)%24;save();go('summary')}
  else{save();begin()}break
  case 'redo':begin(v);break
  case 'saved':{let [j,l]=v.split('-').map(Number);listen(0,j,l);shown=true;render();break}
@@ -297,4 +298,3 @@ document.addEventListener('click',e=>{
  }
 })
 window.addEventListener('pagehide',()=>{save();stop();discard()})
-render()
