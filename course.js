@@ -1,25 +1,25 @@
-const units=['认识新朋友','数字与时间','咖啡馆','家与日常','城市出行','周末计划']
-const lessons=`初次见面|Hallo! Ich heiße Mia.|你好！我叫米娅。|Wie heißt du?|你叫什么名字？|Ich heiße Ben.|我叫本。|Freut mich, Ben!|很高兴认识你，本！
-你从哪里来|Woher kommst du?|你从哪里来？|Ich komme aus China.|我来自中国。|Und du?|你呢？|Ich komme aus Deutschland.|我来自德国。
-你住在哪里|Wo wohnst du?|你住在哪里？|Ich wohne in Berlin.|我住在柏林。|Wohnst du auch hier?|你也住在这里吗？|Nein, ich wohne in Bonn.|不，我住在波恩。
-认识新同学|Bist du neu hier?|你是新来的吗？|Ja, ich bin Leo.|是的，我是莱奥。|Welche Sprachen sprichst du?|你会说哪些语言？|Ich spreche Deutsch und Englisch.|我会说德语和英语。
-交换号码|Wie ist deine Nummer?|你的号码是多少？|Null eins sieben sechs.|零一七六。|Und dann?|然后呢？|Drei vier fünf sechs sieben acht neun.|三四五六七八九。
-询问价格|Was kostet das Buch?|这本书多少钱？|Es kostet zwölf Euro.|十二欧元。|Und der Stift?|那支笔呢？|Nur zwei Euro.|只要两欧元。
-现在几点|Wie spät ist es?|现在几点？|Es ist halb acht.|七点半。|Schon so spät?|已经这么晚了？|Ja, wir müssen gehen.|是的，我们得走了。
-约个时间|Wann treffen wir uns?|我们什么时候见面？|Am Montag um drei.|星期一三点。|Geht es auch um vier?|四点也可以吗？|Ja, das passt gut.|可以，正合适。
-点杯咖啡|Was möchten Sie?|您想要什么？|Einen Kaffee, bitte.|请来一杯咖啡。|Mit Milch oder Zucker?|加奶还是加糖？|Nur mit Milch, danke.|只加奶，谢谢。
-选块蛋糕|Haben Sie Kuchen?|你们有蛋糕吗？|Wir haben Apfelkuchen.|我们有苹果蛋糕。|Ein Stück, bitte.|请来一块。|Sehr gern.|好的，没问题。
-堂食还是带走|Zum Mitnehmen?|要带走吗？|Nein, ich bleibe hier.|不，我在这里吃。|Hier ist Ihr Tee.|这是您的茶。|Vielen Dank!|非常感谢！
-买单结账|Ich möchte zahlen.|我想结账。|Zusammen oder getrennt?|一起付还是分开付？|Zusammen, bitte.|一起付，谢谢。|Das macht neun Euro.|一共九欧元。
-我的家人|Hast du Geschwister?|你有兄弟姐妹吗？|Ich habe eine Schwester.|我有一个姐妹。|Wie alt ist sie?|她几岁？|Sie ist zehn Jahre alt.|她十岁。
-参观新家|Ist das deine Wohnung?|这是你的公寓吗？|Ja, hier ist die Küche.|是的，这里是厨房。|Wo ist das Bad?|浴室在哪里？|Gleich neben der Tür.|就在门旁边。
-早晨起床|Wann stehst du auf?|你几点起床？|Ich stehe um sieben Uhr auf.|我七点起床。|Was machst du dann?|然后你做什么？|Ich mache Frühstück.|我做早饭。
-下班以后|Wann bist du zu Hause?|你什么时候到家？|Gegen sechs Uhr.|大约六点。|Kochen wir heute?|我们今天做饭吗？|Ja, wir machen Nudeln.|好，我们做面条。
-寻找车站|Entschuldigung, wo ist der Bahnhof?|打扰一下，火车站在哪儿？|Gehen Sie geradeaus.|请直走。|Ist es weit?|远吗？|Nur fünf Minuten zu Fuß.|步行只要五分钟。
-街角问路|Wo ist die Apotheke?|药店在哪里？|Biegen Sie links ab.|请向左转。|An der Ampel?|在红绿灯那里吗？|Ja, dann sehen Sie die Apotheke rechts.|对，然后您会看到药店在右边。
-购买车票|Eine Fahrkarte nach Köln, bitte.|请给我一张去科隆的票。|Hin und zurück?|往返吗？|Nein, nur hin.|不，只要单程。|Das kostet achtzehn Euro.|十八欧元。
-换乘地铁|Fährt diese Bahn zum Markt?|这趟车去市场吗？|Sie müssen umsteigen.|您得换乘。|Wo steige ich um?|我在哪里换车？|Am Hauptbahnhof.|在中央火车站。
-发出邀请|Hast du am Samstag Zeit?|你星期六有空吗？|Ja, was hast du vor?|有，你有什么计划？|Gehen wir ins Kino?|我们去看电影好吗？|Gute Idee!|好主意！
-聊聊天气|Wie wird das Wetter morgen?|明天天气怎么样？|Es wird warm.|天气会变暖。|Gehen wir in den Park?|我们去公园好吗？|Ja, ich bringe Wasser mit.|好，我带水。
-婉拒邀约|Kommst du heute mit?|你今天一起来吗？|Leider kann ich nicht.|可惜我来不了。|Musst du arbeiten?|你得工作吗？|Ja, bis heute Abend.|是的，要忙到今晚。
-周日野餐|Was machen wir am Sonntag?|我们周日做什么？|Wir machen ein Picknick.|我们去野餐。|Was soll ich mitbringen?|我该带什么？|Bring bitte Brot und Käse mit.|请带面包和奶酪。`.split('\n').map(row=>{let [name,...a]=row.split('|');return {name,de:a.filter((_,i)=>!(i%2)),zh:a.filter((_,i)=>i%2)}})
+const units=['Meeting people','Numbers and time','At the café','Daily life','Getting around','Weekend plans']
+const lessons=`First introductions|Hallo! Ich heiße Mia.|Hello! My name is Mia.|Wie heißt du?|What’s your name?|Ich heiße Ben.|I’m Ben.|Freut mich, Ben!|Nice to meet you, Ben!
+Where are you from?|Woher kommst du?|Where are you from?|Ich komme aus China.|I’m from China.|Und du?|And you?|Ich komme aus Deutschland.|I’m from Germany.
+Where do you live?|Wo wohnst du?|Where do you live?|Ich wohne in Berlin.|I live in Berlin.|Wohnst du auch hier?|Do you live here too?|Nein, ich wohne in Bonn.|No, I live in Bonn.
+A new classmate|Bist du neu hier?|Are you new here?|Ja, ich bin Leo.|Yes, I’m Leo.|Welche Sprachen sprichst du?|What languages do you speak?|Ich spreche Deutsch und Englisch.|I speak German and English.
+Exchanging numbers|Wie ist deine Nummer?|What’s your number?|Null eins sieben sechs.|Zero one seven six.|Und dann?|And then?|Drei vier fünf sechs sieben acht neun.|Three four five six seven eight nine.
+Asking about prices|Was kostet das Buch?|How much is the book?|Es kostet zwölf Euro.|Twelve euros.|Und der Stift?|And the pen?|Nur zwei Euro.|Only two euros.
+Telling time|Wie spät ist es?|What time is it?|Es ist halb acht.|Half past seven.|Schon so spät?|Is it that late already?|Ja, wir müssen gehen.|Yes, we have to go.
+Making plans|Wann treffen wir uns?|When shall we meet?|Am Montag um drei.|Monday at three.|Geht es auch um vier?|Would four work too?|Ja, das passt gut.|Yes, that’s perfect.
+Ordering coffee|Was möchten Sie?|What would you like?|Einen Kaffee, bitte.|A coffee, please.|Mit Milch oder Zucker?|Milk or sugar?|Nur mit Milch, danke.|Just milk, thanks.
+Choosing a cake|Haben Sie Kuchen?|Do you have cake?|Wir haben Apfelkuchen.|We have apple cake.|Ein Stück, bitte.|One slice, please.|Sehr gern.|Of course.
+Here or to go?|Zum Mitnehmen?|To go?|Nein, ich bleibe hier.|No, I’ll stay here.|Hier ist Ihr Tee.|Here’s your tea.|Vielen Dank!|Thank you very much!
+Paying the bill|Ich möchte zahlen.|I’d like to pay.|Zusammen oder getrennt?|Together or separately?|Zusammen, bitte.|Together, please.|Das macht neun Euro.|That’s nine euros.
+My family|Hast du Geschwister?|Do you have siblings?|Ich habe eine Schwester.|I have one sister.|Wie alt ist sie?|How old is she?|Sie ist zehn Jahre alt.|She’s ten.
+A new apartment|Ist das deine Wohnung?|Is this your apartment?|Ja, hier ist die Küche.|Yes, here’s the kitchen.|Wo ist das Bad?|Where’s the bathroom?|Gleich neben der Tür.|Right next to the door.
+Morning routine|Wann stehst du auf?|When do you get up?|Ich stehe um sieben Uhr auf.|I get up at seven.|Was machst du dann?|What do you do next?|Ich mache Frühstück.|I make breakfast.
+After work|Wann bist du zu Hause?|When will you be home?|Gegen sechs Uhr.|Around six.|Kochen wir heute?|Shall we cook today?|Ja, wir machen Nudeln.|Yes, let’s make noodles.
+Finding the station|Entschuldigung, wo ist der Bahnhof?|Excuse me, where’s the station?|Gehen Sie geradeaus.|Go straight ahead.|Ist es weit?|Is it far?|Nur fünf Minuten zu Fuß.|Just five minutes on foot.
+Asking for directions|Wo ist die Apotheke?|Where’s the pharmacy?|Biegen Sie links ab.|Turn left, please.|An der Ampel?|At the traffic light?|Ja, dann sehen Sie die Apotheke rechts.|Yes, then you’ll see the pharmacy on the right.
+Buying a ticket|Eine Fahrkarte nach Köln, bitte.|A ticket to Cologne, please.|Hin und zurück?|Round trip?|Nein, nur hin.|No, one way.|Das kostet achtzehn Euro.|That’s eighteen euros.
+Changing trains|Fährt diese Bahn zum Markt?|Does this train go to the market?|Sie müssen umsteigen.|You need to change trains.|Wo steige ich um?|Where do I change?|Am Hauptbahnhof.|At the central station.
+An invitation|Hast du am Samstag Zeit?|Are you free on Saturday?|Ja, was hast du vor?|Yes, what are you planning?|Gehen wir ins Kino?|Shall we go to the movies?|Gute Idee!|Great idea!
+The weather|Wie wird das Wetter morgen?|What will the weather be like tomorrow?|Es wird warm.|It’ll be warm.|Gehen wir in den Park?|Shall we go to the park?|Ja, ich bringe Wasser mit.|Yes, I’ll bring water.
+Declining politely|Kommst du heute mit?|Are you coming along today?|Leider kann ich nicht.|Unfortunately I can’t.|Musst du arbeiten?|Do you have to work?|Ja, bis heute Abend.|Yes, until this evening.
+Sunday picnic|Was machen wir am Sonntag?|What are we doing on Sunday?|Wir machen ein Picknick.|We’re having a picnic.|Was soll ich mitbringen?|What should I bring?|Bring bitte Brot und Käse mit.|Please bring bread and cheese.`.split('\n').map(row=>{let [name,...a]=row.split('|');return {name,de:a.filter((_,i)=>!(i%2)),zh:a.filter((_,i)=>i%2)}})
