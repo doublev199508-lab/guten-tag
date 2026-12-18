@@ -53,7 +53,7 @@ function openWords(n){
 }
 function wordCard(k){
  let [n,j]=k.split('-').map(Number),[w,m]=wordsFor(n)[j]
- return '<article class="word"><div class="flex">'+button('say:w'+k,icon('volume-2')+'<span lang="de">'+w+'</span>','pron')+button('star:'+k,icon(L.book.includes(k)?'circle-check':'bookmark'),'plain',L.book.includes(k)?'移出收藏':'收藏')+'</div><div class="flex"><span>'+m+'</span>'+dictionary(w)+'</div></article>'
+ return '<article class="word"><div class="flex">'+button('say:w'+k,icon('volume-2')+'<span lang="de">'+w+'</span>','pron')+(w==='ich'?button('slow:w'+k,'[ɪç] · 慢放','link'):'')+button('star:'+k,icon(L.book.includes(k)?'circle-check':'bookmark'),'plain',L.book.includes(k)?'移出收藏':'收藏')+'</div><div class="flex"><span>'+m+'</span>'+dictionary(w)+'</div></article>'
 }
 function wordView(){
  return heading(nameAt(wi),'stage:'+levels.findIndex(k=>k>wi))+'<h2>先学 5 个词</h2><p>点单词听读音。名词连冠词一起记，点书签加入单词本。</p>'+wordsFor(wi).map((_,j)=>wordCard(wi+'-'+j)).join('')+button('drill','练一练 · 5 题','primary')+button('text','直接进入课文','wide')
@@ -119,8 +119,13 @@ const learnViews={home:dashboard,route,stage,abc:alphabet,phone,words:wordView,v
 function handleLearning(a,v,n){
  if(a==='capture'){capture();return true}
  if(studio){toast('请先停止录音');return true}
- if(a==='say'){
- $('#studio audio')?.pause();play('../voice/'+v);sound.playbackRate=page==='phone'?0.8:1;return true
+ if(a==='say'||a==='slow'){
+ $('#studio audio')?.pause()
+ // The synthesized isolated ich drops the final fricative in both lessons.
+ const clip=(v==='w0-1'||v==='p11-0')?'ich-natural':v
+ play('../voice/'+clip)
+ sound.playbackRate=a==='slow'?0.75:page==='phone'?0.8:1
+ return true
  }
  if(a==='forget'){clearStudio();$('#studio').outerHTML=studioBox('开始录音');return true}
  if(!['judge','time','earCheck','star','export'].includes(a)){

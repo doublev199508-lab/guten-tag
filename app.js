@@ -35,7 +35,7 @@ function catalog(pick=false){
  }).join('')+(pick&&mode===1?row('pick:'+(24+j),'headphones','单元泛听 · '+stories[j][1],stories[j][0]):'')+'</article>').join('')
 }
 function settings(){
- return heading('设置')+'<h3>外观</h3><article>'+['跟随系统','浅色','深色'].map((t,i)=>row('theme:'+i,['monitor','sun','moon'][i],t,'',db.theme===['auto','light','dark'][i]?icon('check'):' ')).join('')+'</article><h3>学习记录</h3><p>仅保存在当前浏览器。清除浏览器数据会丢失进度。录音仅在本页回听，离开训练后清除。</p>'+button('reset','重置学习记录','danger')+'<h3>音频</h3><p>德语合成示范 · Piper / Thorsten（CC0）。建议佩戴耳机练习。</p>'
+ return heading('设置')+'<h3>外观</h3><article>'+['跟随系统','浅色','深色'].map((t,i)=>row('theme:'+i,['monitor','sun','moon'][i],t,'',db.theme===['auto','light','dark'][i]?icon('check'):' ')).join('')+'</article><h3>学习记录</h3><p>仅保存在当前浏览器。清除浏览器数据会丢失进度。录音仅在本页回听，离开训练后清除。</p>'+button('reset','重置学习记录','danger')+'<h3>音频</h3><p>单词 ich 的真人录音来自 <a href="https://commons.wikimedia.org/wiki/File:De-ich.ogg" target="_blank" rel="noopener">joni · Wikimedia Commons</a>，已增强词尾、添加留白并转为 MP3，沿用 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> 许可。</p><p>其余德语合成示范 · Piper / Thorsten（CC0）。建议佩戴耳机练习。</p>'
 }
 function lessonView(){
  return heading('第 '+pad(id+1)+' 课','words')+'<h1>'+lesson().name+'</h1><p>先读对话，再点句子听发音。</p>'+button('demo',icon('volume-2')+'播放整段','wide')+'<article>'+lesson().de.map((s,i)=>row('clip:'+i,'volume-2',s,lesson().zh[i])).join('')+'</article><h3>语法一点通</h3><p>'+grammar[id]+'</p>'+button('train','用这段做精听','wide')+button('quiz','开始 6 道练习 '+icon('arrow-right'),'primary')
